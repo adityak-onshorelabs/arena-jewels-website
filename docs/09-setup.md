@@ -87,13 +87,13 @@ CLI alternative: `vercel link` (choose `arena-jewels-website`), then `vercel` fo
 
 ## Asset preparation
 
-Keep raw files and the four banned catalogue pages in a folder **outside** the repo, for example `../arena-assets-private/`. Only finished files go into `public/`.
+The client's original files are in [`source/`](../source/README.md) (catalogue PDF, sketches PDF, logo photo, checklist). Export into `raw/`, which is gitignored, and copy only finished files into `public/`. Images cut from banned pages 06, 07, 10 and 18 stay in `raw/` and are never committed.
 
 ### Catalogue pages
 
 ```bash
 # Export all 20 pages at 300 dpi -> raw/catalogue-01.jpg … raw/catalogue-20.jpg
-pdftoppm -r 300 -jpeg -jpegopt quality=95 "NECKLACE CATLOUGE.pdf" raw/catalogue
+pdftoppm -r 300 -jpeg -jpegopt quality=95 source/NECKLACE_CATLOUGE.pdf raw/catalogue
 
 # Trim white margins, cap the long side at 2400 px, compress, strip metadata.
 # Banned pages 06, 07, 10, 18 are deliberately not in this list.
@@ -109,7 +109,7 @@ Check each result by eye: the trim must not cut into the bust. Only crop, resize
 ### Sketches
 
 ```bash
-pdftoppm -r 300 -jpeg Design_Sketches.pdf raw/sketch-sheet
+pdftoppm -r 300 -jpeg source/Design_Sketches.pdf raw/sketch-sheet
 # Crop each design by hand (WxH+X+Y in pixels), keeping the paper background:
 magick raw/sketch-sheet-1.jpg -crop 2000x2500+300+200 +repage -resize "2400x2400>" -quality 85 \
   public/media/sketches/sketch-<slug>.jpg

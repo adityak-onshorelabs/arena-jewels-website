@@ -28,3 +28,6 @@ next-env.d.ts
 Thumbs.db
 *.log
 .claude/settings.local.json
+
+# raw exports from source/ (regenerate with the commands in docs/09-setup.md)
+raw/

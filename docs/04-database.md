@@ -175,7 +175,7 @@ export const siteConfig = {
 
 | Asset | Path and name | Notes |
 |---|---|---|
-| Catalogue photo | `public/media/catalogue/catalogue-01.jpg` … `catalogue-20.jpg` | Two-digit page number. 06, 07, 10, 18 are never in `public/` (kept in a private folder outside the repo) |
+| Catalogue photo | `public/media/catalogue/catalogue-01.jpg` … `catalogue-20.jpg` | Two-digit page number. 06, 07, 10, 18 are never exported to `public/` or committed (they exist only inside `source/NECKLACE_CATLOUGE.pdf`) |
 | Sketch | `public/media/sketches/sketch-<slug>.jpg` | White paper background kept, one design per image |
 | Sketch product image | `public/media/sketches/product-<slug>.jpg` | Same pixel size and framing as its sketch |
 | Video | `public/media/video/<section>-desktop.mp4`, `<section>-mobile.mp4` | Sections: `hero`, `craft` (video break), `journey-<n>` if used |

@@ -87,3 +87,7 @@ Full setup: [docs/09-setup.md](docs/09-setup.md).
 ## Status
 
 Docs only. No code yet. Next step: [Implementation step 1](docs/08-implementation.md).
+
+## Source files
+
+The original files from Arena Jewels (catalogue PDF, sketches PDF, logo photo, confirmed-details checklist) are in [`source/`](source/README.md). Read its rules before exporting anything from them.

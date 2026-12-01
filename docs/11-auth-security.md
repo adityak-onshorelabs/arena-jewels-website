@@ -28,7 +28,7 @@ Because nothing is collected or stored, no cookie banner or privacy policy page 
 ## 3. Copyright and licences
 
 ### Catalogue pages
-- Pages 6, 7, 10 and 18 closely follow signature designs of famous international jewellery houses. They must never be published: not rendered, not routed, not in `public/`, not in OG images, not in the git history. Keep them in a private folder outside the repo.
+- Pages 6, 7, 10 and 18 closely follow signature designs of famous international jewellery houses. They must never be published: not rendered, not routed, not in `public/`, not in OG images, and no image cut from them is ever committed. They exist only inside the original PDF in `source/`, which is never served, and in the gitignored `raw/` folder. The repo stays private; if it ever goes public, remove `source/` from the history first.
 - If one is committed by mistake, remove it and rewrite the branch before it reaches `main`; if it reached `main`, tell Aditya and Arbaaz.
 - Catalogue photos are the client's property: crop, resize and compress only.
 

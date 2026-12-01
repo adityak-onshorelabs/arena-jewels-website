@@ -28,7 +28,7 @@ The build order, milestones and owners for the website. Neeraj builds everything
 | # | Step | Deliverable | Owner | Done when | Date |
 |---|---|---|---|---|---|
 | 1 | Setup | GitHub repo `arena-jewels-website`, Next.js app, packages, lint, Playwright, Vercel project linked, first preview deploy | Neeraj | Preview URL opens on a phone; `npm run build` passes ([09](09-setup.md)) | TBD |
-| 2a | Catalogue assets | `catalogue-01.jpg` to `catalogue-20.jpg` exported at 2000 px plus, margins trimmed; 06, 07, 10, 18 kept outside the repo | Neeraj | Files in `public/media/catalogue/` minus the four banned pages | TBD |
+| 2a | Catalogue assets | `catalogue-01.jpg` to `catalogue-20.jpg` exported at 2000 px plus, margins trimmed; 06, 07, 10, 18 stay in the gitignored `raw/` folder | Neeraj | Files in `public/media/catalogue/` minus the four banned pages | TBD |
 | 2b | Sketch assets | 3 cropped sketches and 3 AI product images (triangle necklace, serpent cuff, triangle drop earrings), same framing per pair | Neeraj | Each product image faithful to its sketch (shape, metal colours, stones, brushed finish); reviewed by Aditya | TBD |
 | 2c | Names register | One name per piece, codes assigned, register filled in [04](04-database.md#names-register) | Neeraj | Names checked against real brands with a web search; Aditya agrees | TBD |
 | 2d | Logo | SVG wordmark in gold, black, ivory; square mark; favicon set | Neeraj | Matches the reference at 120 px and 600 px; text outlined | TBD |
