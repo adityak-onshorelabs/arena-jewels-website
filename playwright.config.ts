@@ -7,7 +7,12 @@ export default defineConfig({
   use: { baseURL: process.env.BASE_URL ?? 'http://localhost:3123' },
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: 'npm run build && npx next start -p 3123', url: 'http://localhost:3123', reuseExistingServer: true, timeout: 240_000 },
+    : {
+        command: 'npm run build && npx next start -p 3123',
+        url: 'http://localhost:3123',
+        reuseExistingServer: true,
+        timeout: 240_000,
+      },
   projects: [
     { name: 'phone', use: { ...devices['iPhone 13'] } },
     { name: 'laptop', use: { viewport: { width: 1440, height: 900 } } },
