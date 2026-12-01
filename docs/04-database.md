@@ -101,32 +101,34 @@ Types below follow the brief: catalogue pages show necklaces; pages 9, 17 and 18
 
 | Source | Type | Code (proposed) | Name | Website |
 |---|---|---|---|---|
-| Catalogue p1 | necklace | AJ-NK-0001 | TBD | Yes |
-| Catalogue p2 | necklace | AJ-NK-0002 | TBD | Yes |
-| Catalogue p3 | necklace | AJ-NK-0003 | TBD | Yes |
-| Catalogue p4 | necklace | AJ-NK-0004 | TBD | Yes |
-| Catalogue p5 | necklace | AJ-NK-0005 | TBD | Yes |
-| Catalogue p6 | necklace | AJ-NK-0006 | TBD | **No** |
-| Catalogue p7 | necklace | AJ-NK-0007 | TBD | **No** |
-| Catalogue p8 | necklace | AJ-NK-0008 | TBD | Yes |
-| Catalogue p9 | set (necklace, earrings, bangle, ring) | AJ-ST-0001 | TBD | Yes |
-| Catalogue p10 | necklace | AJ-NK-0009 | TBD | **No** |
-| Catalogue p11 | necklace | AJ-NK-0010 | TBD | Yes |
-| Catalogue p12 | necklace | AJ-NK-0011 | TBD | Yes |
-| Catalogue p13 | necklace | AJ-NK-0012 | TBD | Yes |
-| Catalogue p14 | necklace | AJ-NK-0013 | TBD | Yes |
-| Catalogue p15 | necklace | AJ-NK-0014 | TBD | Yes |
-| Catalogue p16 | necklace | AJ-NK-0015 | TBD | Yes |
-| Catalogue p17 | set (necklace, earrings) | AJ-ST-0002 | TBD | Yes |
-| Catalogue p18 | set (necklace, earrings) | AJ-ST-0003 | TBD | **No** |
-| Catalogue p19 | necklace | AJ-NK-0016 | TBD | Yes |
-| Catalogue p20 | necklace | AJ-NK-0017 | TBD | Yes |
-| Sketch sheet 1 (triangle necklace, brushed gold) | necklace | AJ-NK-0018 | TBD | Yes, From Sketch |
-| Sketch sheet 2 (serpent cuff) | bangle | AJ-BG-0001 | TBD | Yes, From Sketch |
-| Sketch sheet 3, top right (triangle drop earrings) | earrings | AJ-ER-0001 | TBD | Yes, From Sketch |
+| Catalogue p1 | necklace | AJ-NK-0001 | Silken Twist | Yes |
+| Catalogue p2 | necklace | AJ-NK-0002 | Saffron Collar | Yes |
+| Catalogue p3 | necklace | AJ-NK-0003 | Blush Lace | Yes |
+| Catalogue p4 | necklace | AJ-NK-0004 | Marigold | Yes |
+| Catalogue p5 | necklace | AJ-NK-0005 | Still Water | Yes |
+| Catalogue p6 | necklace | AJ-NK-0006 | Gilded Coil | **No** |
+| Catalogue p7 | necklace | AJ-NK-0007 | Silver Coil | **No** |
+| Catalogue p8 | necklace | AJ-NK-0008 | Dawn Torque | Yes |
+| Catalogue p9 | set (necklace, earrings, bangle, ring) | AJ-ST-0001 | Swan Wing | Yes |
+| Catalogue p10 | necklace | AJ-NK-0009 | Rose Chain | **No** |
+| Catalogue p11 | necklace | AJ-NK-0010 | Promenade | Yes |
+| Catalogue p12 | necklace | AJ-NK-0011 | Sunlit Drop | Yes |
+| Catalogue p13 | necklace | AJ-NK-0012 | Double Veil | Yes |
+| Catalogue p14 | necklace | AJ-NK-0013 | Golden Hour | Yes |
+| Catalogue p15 | necklace | AJ-NK-0014 | Bloom Medallion | Yes |
+| Catalogue p16 | necklace | AJ-NK-0015 | Monsoon Line | Yes |
+| Catalogue p17 | set (necklace, earrings) | AJ-ST-0002 | Woven Gold | Yes |
+| Catalogue p18 | set (necklace, earrings) | AJ-ST-0003 | Coil Set | **No** |
+| Catalogue p19 | necklace | AJ-NK-0016 | Rose Cascade | Yes |
+| Catalogue p20 | necklace | AJ-NK-0017 | Evening Line | Yes |
+| Sketch sheet 1 (triangle necklace, brushed gold) | necklace | AJ-NK-0018 | Prism Collar | Yes, From Sketch |
+| Sketch sheet 2 (serpent cuff) | bangle | AJ-BG-0001 | Naga Cuff | Yes, From Sketch |
+| Sketch sheet 3, top right (triangle drop earrings) | earrings | AJ-ER-0001 | Prism Drops | Yes, From Sketch |
 | Sketch sheet 3, optional (interlocking links, two swirl drops) | earrings | AJ-ER-0002 to 0004 | TBD | Only if product images are made |
 
 Website total: 16 catalogue pieces + 3 sketch pieces = 19 (up to 22 with the optional earrings).
+
+Status (1 Dec 2026): names filled by Neeraj as proposals. Still to do before freeze: web-search each name against real brands and collections, and Aditya's agreement.
 
 ## site.config.ts
 

@@ -86,7 +86,9 @@ Full setup: [docs/09-setup.md](docs/09-setup.md).
 
 ## Status
 
-Docs only. No code yet. Next step: [Implementation step 1](docs/08-implementation.md).
+First full build of every page is in (branch `feat/website-build`). Media are cut from the client's own catalogue photos and sketches; no stock media is used yet. Open items before design freeze: AI product images for the 3 sketches (step 2b), names checked against real brands (step 2c), test WhatsApp number, OnShore Labs URL.
+
+Rebuild media from `source/`: extract with `pdfimages` (see `scripts/prepare-assets.mjs`), then `npm run assets`.
 
 ## Source files
 
