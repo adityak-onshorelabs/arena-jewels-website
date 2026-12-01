@@ -8,6 +8,9 @@ import { ArrowIcon } from '@/components/ui/Icons';
 import { getPieceBySlug, getRelated, getWebsitePieces, TYPE_LABEL } from '@/lib/pieces';
 import { links } from '@/lib/whatsapp';
 
+/** Only the pieces below exist; any other slug (including banned pages) is a 404. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getWebsitePieces().map((p) => ({ slug: p.slug }));
 }
@@ -46,13 +49,16 @@ export default async function PiecePage({ params }: PageProps<'/collections/[slu
 
   return (
     <article className="pt-[calc(60px+env(safe-area-inset-top))] lg:pt-[72px]">
-      <div className="gutter container-luxe py-6 lg:py-8">
-        <Link href="/collections" className="group inline-flex min-h-11 items-center gap-2 text-small text-grey hover:text-black">
+      <div className="container-luxe gutter py-6 lg:py-8">
+        <Link
+          href="/collections"
+          className="group inline-flex min-h-11 items-center gap-2 text-small text-grey hover:text-black"
+        >
           <ArrowIcon direction="left" className="transition-transform group-hover:-translate-x-1" />
           All pieces
         </Link>
       </div>
-      <div className="lg:gutter container-luxe grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 xl:gap-24">
+      <div className="container-luxe grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:gutter xl:gap-24">
         <PieceGallery slides={slides} dark={!piece.fromSketch} />
         <div className="gutter lg:sticky lg:top-[calc(72px+2rem)] lg:self-start lg:px-0">
           <p className="text-code font-medium tracking-[0.12em] text-grey uppercase">{piece.code}</p>
@@ -73,7 +79,7 @@ export default async function PiecePage({ params }: PageProps<'/collections/[slu
           </div>
         </div>
       </div>
-      <section aria-labelledby="related-heading" className="gutter container-luxe py-24 lg:py-32">
+      <section aria-labelledby="related-heading" className="container-luxe gutter py-24 lg:py-32">
         <h2 id="related-heading" className="text-h2">
           You may also like
         </h2>
