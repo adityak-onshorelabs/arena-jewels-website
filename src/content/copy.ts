@@ -1,5 +1,10 @@
 /** Page copy. Tone: quiet, confident, warm; few words; no sales words (docs/01-prd.md §12). */
 
+/** Opening moment on Home (wordmark, then this line under it). */
+export const introCopy = {
+  tagline: 'Bespoke fine jewellery · Mumbai',
+};
+
 export const heroCopy = {
   headline: ['Imagined by you.', 'Crafted by hand.'],
   line: 'Bespoke fine jewellery, made only for you',
@@ -42,7 +47,7 @@ export const journeySteps = [
     n: 4,
     title: 'Craft',
     short: 'Our karigars make it.',
-    body: 'Our karigars shape the metal and set every stone by hand in our Mumbai workshop. It takes patience, and we give it all the time it needs.',
+    body: 'Our karigars shape the metal and set every stone by hand. It takes patience, and we give it all the time it needs.',
   },
   {
     n: 5,
@@ -60,7 +65,7 @@ export const diamondsCopy = {
   },
   lab: {
     title: 'Lab-grown',
-    body: 'Grown above ground with the same structure and fire. Real diamonds, and certified.',
+    body: 'Grown above ground, with the same structure as a natural diamond. Real diamonds, and certified.',
   },
   intro: 'Both are real diamonds and both come certified. We help you choose what feels right for your piece.',
 };
@@ -80,10 +85,10 @@ export const oldGoldCopy = {
 };
 
 export const faq = [
-  { q: 'Do you sell ready-made pieces?', a: 'No. Every piece is made to order, for you.' },
-  { q: 'Can I change a design I like?', a: 'Yes. Any piece can be changed in size, metal or stones to suit you.' },
-  { q: 'Do you offer natural and lab-grown diamonds?', a: 'Yes, both, and both come certified.' },
-  { q: 'Can I exchange old gold?', a: 'Yes. Your old gold is valued at the day’s rate towards your new piece.' },
+  { q: 'Do you sell ready-made pieces?', a: 'No. Every piece is made to order.' },
+  { q: 'Can I change a design I like?', a: 'Yes. Every piece can be personalised.' },
+  { q: 'Do you offer natural and lab-grown diamonds?', a: 'Yes, both certified.' },
+  { q: 'Can I exchange old gold?', a: 'Yes, at the day’s gold rate.' },
 ];
 
 export const aboutCopy = {
@@ -100,7 +105,7 @@ export const aboutCopy = {
     },
     {
       title: 'Made by karigars',
-      body: 'Our in-house karigars shape the metal and set each stone by hand, in Mumbai.',
+      body: 'Our in-house karigars shape the metal and set each stone by hand.',
     },
     {
       title: 'Certified',

@@ -100,7 +100,9 @@
   h2,
   h3,
   .font-serif {
-    font-feature-settings: 'lnum' 1, 'pnum' 1;
+    font-feature-settings:
+      'lnum' 1,
+      'pnum' 1;
   }
   h1,
   h2,
@@ -205,5 +207,28 @@ html.lenis body {
   }
   to {
     opacity: 1;
+  }
+}
+
+/* Home intro: header and floating button wait until the opening moment ends */
+.site-header,
+.floating-wa {
+  transition-property: opacity, background-color, color, border-color, transform;
+}
+body:has([data-intro-playing]) .site-header,
+body:has([data-intro-playing]) .floating-wa {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Hold the button's fade-in until the intro ends; removing this restarts it */
+body:has([data-intro-playing]) .floating-wa {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has([data-intro-playing]) .site-header,
+  body:has([data-intro-playing]) .floating-wa {
+    opacity: 1;
+    pointer-events: auto;
+    animation: none;
   }
 }
