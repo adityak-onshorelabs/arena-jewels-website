@@ -1,0 +1,8 @@
+node_modules
+.next
+raw
+source
+public
+package-lock.json
+docs
+*.svg

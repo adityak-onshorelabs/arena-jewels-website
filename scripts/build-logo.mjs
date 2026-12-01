@@ -33,7 +33,9 @@ function star(cx, cy, R, rIn = R * 0.18) {
 const circle = (cx, cy, rad) =>
   `M${r(cx - rad)} ${r(cy)}a${rad} ${rad} 0 1 0 ${r(rad * 2)} 0a${rad} ${rad} 0 1 0 ${r(-rad * 2)} 0Z`;
 // A diamond: ring plus a small inner facet dot
-const gem = (cx, cy, rad) => circle(cx, cy, rad) + ` M${r(cx - rad * 0.55)} ${r(cy)}a${rad * 0.55} ${rad * 0.55} 0 1 1 ${r(rad * 1.1)} 0a${rad * 0.55} ${rad * 0.55} 0 1 1 ${r(-rad * 1.1)} 0Z`;
+const gem = (cx, cy, rad) =>
+  circle(cx, cy, rad) +
+  ` M${r(cx - rad * 0.55)} ${r(cy)}a${rad * 0.55} ${rad * 0.55} 0 1 1 ${r(rad * 1.1)} 0a${rad * 0.55} ${rad * 0.55} 0 1 1 ${r(-rad * 1.1)} 0Z`;
 
 // ---- Wordmark geometry
 const capSize = 200;
@@ -57,7 +59,8 @@ const aAdv = (font.charToGlyph('A').advanceWidth / font.unitsPerEm) * capSize;
 const rAdv = (font.charToGlyph('R').advanceWidth / font.unitsPerEm) * capSize;
 
 // Swash: tail left of the first A, sweeping up through it and down under the R
-const sx0 = padX - 48, sy0 = arenaBase - 6;
+const sx0 = padX - 48,
+  sy0 = arenaBase - 6;
 const swash =
   `M${r(sx0)} ${r(sy0)}` +
   `C${r(padX + 10)} ${r(sy0 - 4)} ${r(padX + aAdv * 0.35)} ${r(arenaBase - capH * 0.55)} ${r(padX + aAdv * 0.9)} ${r(arenaBase - capH * 0.6)}` +
@@ -66,11 +69,13 @@ const swashGem = gem(padX + aAdv * 0.22, arenaBase - capH * 0.22, 7);
 
 // Sparkle on the crossbar of the last A
 const lastAx = padX + arenaW - aAdv;
-const sparkX = lastAx + aAdv * 0.6, sparkY = arenaBase - capH * 0.4;
+const sparkX = lastAx + aAdv * 0.6,
+  sparkY = arenaBase - capH * 0.4;
 const sparkle = star(sparkX, sparkY, 20) + gem(sparkX, sparkY, 6.5);
 
 // Rules either side of JEWELS, ending in tiny stars
-const ruleGap = 28, ruleLen = Math.min(150, jX - padX - 20);
+const ruleGap = 28,
+  ruleLen = Math.min(150, jX - padX - 20);
 const ruleY = jBase - jSize * 0.32;
 const rules =
   `M${r(jX - ruleGap - ruleLen)} ${r(ruleY - 0.75)}h${r(ruleLen)}v1.5h${r(-ruleLen)}Z` +
@@ -90,12 +95,15 @@ for (const [name, fill] of Object.entries(colours)) {
 const mSize = 220;
 const mA = textPath('A', 0, 0, mSize);
 const bb = font.charToGlyph('A').getPath(0, 0, mSize).getBoundingBox();
-const mW = bb.x2 - bb.x1, mH = bb.y2 - bb.y1;
+const mW = bb.x2 - bb.x1,
+  mH = bb.y2 - bb.y1;
 const side = Math.ceil(Math.max(mW, mH) + 60);
-const ox = (side - mW) / 2 - bb.x1, oy = (side - mH) / 2 - bb.y1;
+const ox = (side - mW) / 2 - bb.x1,
+  oy = (side - mH) / 2 - bb.y1;
 const markA = textPath('A', ox, oy, mSize).d;
-const mSpark = star(ox + (mA.width) * 0.5, oy - mH * 0.33, 22) + gem(ox + mA.width * 0.5, oy - mH * 0.33, 7);
-const mark = (fill, bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}">${bg ? `<rect width="${side}" height="${side}" fill="${bg}"/>` : ''}<g fill="${fill}"><path d="${markA}"/><path d="${mSpark}" fill-rule="evenodd"/></g></svg>\n`;
+const mSpark = star(ox + mA.width * 0.5, oy - mH * 0.33, 22) + gem(ox + mA.width * 0.5, oy - mH * 0.33, 7);
+const mark = (fill, bg) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}">${bg ? `<rect width="${side}" height="${side}" fill="${bg}"/>` : ''}<g fill="${fill}"><path d="${markA}"/><path d="${mSpark}" fill-rule="evenodd"/></g></svg>\n`;
 writeFileSync('public/brand/mark-gold.svg', mark('#A57C3B'));
 writeFileSync('src/app/icon.svg', mark('#C9A66B', '#0E0E0E'));
 writeFileSync('raw/apple-icon-source.svg', mark('#C9A66B', '#0E0E0E'));
