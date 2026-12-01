@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-type Props = {
+interface BackgroundVideoProps {
   desktop: string;
   mobile: string;
   posterDesktop: string;
@@ -10,13 +10,21 @@ type Props = {
   alt: string;
   priority?: boolean;
   className?: string;
-};
+}
 
 /**
  * Edge-to-edge looping video. The poster (responsive <picture>) shows instantly;
  * the video fades in once playing. Phones get the smaller file. Reduce motion: poster only.
  */
-export function BackgroundVideo({ desktop, mobile, posterDesktop, posterMobile, alt, priority, className = '' }: Props) {
+export function BackgroundVideo({
+  desktop,
+  mobile,
+  posterDesktop,
+  posterMobile,
+  alt,
+  priority,
+  className = '',
+}: BackgroundVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -41,7 +49,9 @@ export function BackgroundVideo({ desktop, mobile, posterDesktop, posterMobile, 
     v.load();
     v.play().catch(() => {});
     // Pause when off screen to save battery
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.05 });
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), {
+      threshold: 0.05,
+    });
     io.observe(v);
     return () => io.disconnect();
   }, [src]);

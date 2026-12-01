@@ -11,7 +11,7 @@ export const FILTERS: { id: Filter; label: string }[] = [
   { id: 'from-sketch', label: 'From Sketch' },
 ];
 
-export function matchesFilter(piece: Piece, filter: Filter): boolean {
+export function matchesFilter(piece: Pick<Piece, 'fromSketch' | 'category'>, filter: Filter): boolean {
   if (filter === 'all') return true;
   if (filter === 'from-sketch') return piece.fromSketch;
   return piece.category === filter;

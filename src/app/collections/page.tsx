@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { PageIntro } from '@/components/layout/PageIntro';
-import { CollectionGallery, GalleryView } from '@/components/collections/CollectionGallery';
+import { CollectionGallery } from '@/components/collections/CollectionGallery';
+import { GalleryView } from '@/components/collections/GalleryView';
 import { getWebsitePieces } from '@/lib/pieces';
 
 export const metadata: Metadata = {
   title: 'Collections',
   description: 'Necklaces, sets, earrings and bangles, each made to order by our karigars in Mumbai.',
-  openGraph: { images: [{ url: '/media/og/og-collections.jpg', width: 1200, height: 630, alt: 'Arena Jewels collections' }] },
+  openGraph: {
+    images: [{ url: '/media/og/og-collections.jpg', width: 1200, height: 630, alt: 'Arena Jewels collections' }],
+  },
 };
 
 export default function CollectionsPage() {

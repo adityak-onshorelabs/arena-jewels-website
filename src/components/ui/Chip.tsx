@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 
-type Props = {
+interface ChipProps {
   selected?: boolean;
   onClick?: () => void;
   children: ReactNode;
-};
+}
 
 /** Filter chip (docs/02-design.md §7.3). */
-export function Chip({ selected, onClick, children }: Props) {
+export function Chip({ selected, onClick, children }: ChipProps) {
   return (
     <button
       type="button"

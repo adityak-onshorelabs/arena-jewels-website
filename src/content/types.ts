@@ -13,9 +13,7 @@ export interface PieceImage {
   objectPosition?: string;
 }
 
-export type PieceSource =
-  | { kind: 'catalogue'; page: number }
-  | { kind: 'sketch'; sheet: 1 | 2 | 3; position?: string };
+export type PieceSource = { kind: 'catalogue'; page: number } | { kind: 'sketch'; sheet: 1 | 2 | 3; position?: string };
 
 export interface Piece {
   slug: string;

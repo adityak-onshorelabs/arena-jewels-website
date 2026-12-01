@@ -2,17 +2,23 @@ import Link from 'next/link';
 import type { Piece } from '@/content/types';
 import { FadeImage } from '@/components/media/FadeImage';
 
-type Props = {
+interface CardProps {
   piece: Pick<Piece, 'slug' | 'name' | 'code' | 'line' | 'images' | 'tile' | 'fromSketch'>;
   /** Override the tile shape */
   aspect?: 'tall' | 'square';
   sizes?: string;
   showLine?: boolean;
   priority?: boolean;
-};
+}
 
 /** Piece tile (docs/02-design.md §7.4). */
-export function Card({ piece, aspect, sizes = '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw', showLine = true, priority }: Props) {
+export function Card({
+  piece,
+  aspect,
+  sizes = '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw',
+  showLine = true,
+  priority,
+}: CardProps) {
   const img = piece.images[0];
   const shape = (aspect ?? piece.tile) === 'tall' ? 'aspect-[4/5]' : 'aspect-square';
   return (
@@ -28,7 +34,7 @@ export function Card({ piece, aspect, sizes = '(min-width: 1024px) 25vw, (min-wi
           style={{ objectPosition: img.objectPosition ?? '50% 50%' }}
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-black/70 to-transparent p-4 pt-16 opacity-0 transition-opacity duration-[800ms] [@media(hover:hover)]:block group-hover:opacity-100"
+          className="pointer-events-none absolute inset-x-0 bottom-0 hidden bg-linear-to-t from-black/70 to-transparent p-4 pt-16 opacity-0 transition-opacity duration-[800ms] group-hover:opacity-100 [@media(hover:hover)]:block"
           aria-hidden="true"
         >
           <span className="font-serif text-2xl text-ivory">{piece.name}</span>

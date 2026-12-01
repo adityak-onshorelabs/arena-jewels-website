@@ -6,9 +6,11 @@ import { Card } from '@/components/ui/Card';
 import { TextLink } from '@/components/ui/TextLink';
 import { ArrowIcon } from '@/components/ui/Icons';
 
-type CardPiece = Pick<Piece, 'slug' | 'name' | 'code' | 'line' | 'images' | 'tile' | 'fromSketch'>;
+interface FeaturedStripProps {
+  pieces: Pick<Piece, 'slug' | 'name' | 'code' | 'line' | 'images' | 'tile' | 'fromSketch'>[];
+}
 
-export function FeaturedStrip({ pieces }: { pieces: CardPiece[] }) {
+export function FeaturedStrip({ pieces }: FeaturedStripProps) {
   const ref = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -33,7 +35,7 @@ export function FeaturedStrip({ pieces }: { pieces: CardPiece[] }) {
 
   return (
     <section aria-labelledby="featured-heading" className="py-24 lg:py-32">
-      <div className="gutter container-luxe flex items-end justify-between gap-6">
+      <div className="container-luxe flex items-end justify-between gap-6 gutter">
         <div>
           <p className="eyebrow text-grey">The collection</p>
           <h2 id="featured-heading" className="mt-4 text-h2">
@@ -58,7 +60,7 @@ export function FeaturedStrip({ pieces }: { pieces: CardPiece[] }) {
       <ul
         ref={ref}
         onScroll={update}
-        className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 md:scroll-px-8 md:px-8 lg:gap-6 lg:scroll-px-16 lg:px-16 3xl:scroll-px-24 3xl:px-24"
+        className="mt-12 no-scrollbar flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto overscroll-x-contain px-6 md:scroll-px-8 md:px-8 lg:scroll-px-16 lg:gap-6 lg:px-16 3xl:scroll-px-24 3xl:px-24"
       >
         {pieces.map((p) => (
           <li key={p.slug} className="w-[72%] shrink-0 snap-start sm:w-[60%] md:w-[38%] lg:w-[27%] xl:w-[23%]">

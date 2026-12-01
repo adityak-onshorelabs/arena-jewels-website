@@ -8,10 +8,17 @@ import 'yet-another-react-lightbox/styles.css';
 import type { PieceImage } from '@/content/types';
 import { PlusIcon } from '@/components/ui/Icons';
 
-type Slide = PieceImage & { label?: string };
+interface Slide extends PieceImage {
+  label?: string;
+}
+
+interface PieceGalleryProps {
+  slides: Slide[];
+  dark: boolean;
+}
 
 /** Large photo(s); tap opens a full-screen viewer with pinch-zoom (docs/01-prd.md §8.2). */
-export function PieceGallery({ slides, dark }: { slides: Slide[]; dark: boolean }) {
+export function PieceGallery({ slides, dark }: PieceGalleryProps) {
   const [index, setIndex] = useState(-1);
   const open = index >= 0;
 
@@ -36,7 +43,14 @@ export function PieceGallery({ slides, dark }: { slides: Slide[]; dark: boolean 
             }`}
             aria-label={`View ${s.label ? s.label.toLowerCase() : 'photo'} full screen`}
           >
-            <Image src={s.src} alt={s.alt} fill priority={i === 0} sizes="(min-width: 1024px) 55vw, 100vw" className="object-contain" />
+            <Image
+              src={s.src}
+              alt={s.alt}
+              fill
+              priority={i === 0}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="object-contain"
+            />
             {s.label && (
               <span className="absolute top-3 left-3 bg-ivory/90 px-2 py-1 text-small text-black">{s.label}</span>
             )}
@@ -56,7 +70,7 @@ export function PieceGallery({ slides, dark }: { slides: Slide[]; dark: boolean 
         controller={{ closeOnPullDown: true, closeOnBackdropClick: true }}
         carousel={{ finite: true }}
         render={slides.length < 2 ? { buttonPrev: () => null, buttonNext: () => null } : undefined}
-        styles={{ container: { backgroundColor: 'rgb(14 14 14 / 0.97)' } }}
+        styles={{ container: { backgroundColor: 'color-mix(in srgb, var(--color-black) 97%, transparent)' } }}
         labels={{ Close: 'Close full screen view' }}
       />
     </>

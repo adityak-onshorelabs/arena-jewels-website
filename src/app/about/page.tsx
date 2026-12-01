@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <>
       <PageIntro eyebrow="About" title={aboutCopy.intro} />
-      <section className="gutter container-luxe grid gap-8 pb-24 lg:grid-cols-2 lg:gap-20 lg:pb-32">
+      <section className="container-luxe grid gap-8 gutter pb-24 lg:grid-cols-2 lg:gap-20 lg:pb-32">
         {aboutCopy.philosophy.map((p, i) => (
           <Reveal key={i} delay={i * 0.1}>
             <p className={i === 0 ? 'font-serif text-statement' : 'text-lead text-grey lg:pt-3'}>{p}</p>
@@ -34,7 +34,7 @@ export default function AboutPage() {
         />
       </div>
 
-      <section aria-labelledby="craft" className="gutter container-luxe py-24 lg:py-32">
+      <section aria-labelledby="craft" className="container-luxe gutter py-24 lg:py-32">
         <Reveal>
           <h2 id="craft" className="text-h2">
             {aboutCopy.craftHeading}
@@ -50,16 +50,28 @@ export default function AboutPage() {
         </div>
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           <div className="relative aspect-[4/5] bg-ivory-soft">
-            <Image src="/media/sketches/sketch-3.jpg" alt="Hand-drawn sketch of a drop earring" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+            <Image
+              src="/media/sketches/sketch-3.jpg"
+              alt="Hand-drawn sketch of a drop earring"
+              fill
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="object-cover"
+            />
           </div>
           <div className="relative aspect-[4/5] bg-black">
-            <Image src="/media/catalogue/catalogue-15.jpg" alt="Two-row necklace with a flower medallion on a black bust" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+            <Image
+              src="/media/catalogue/catalogue-15.jpg"
+              alt="Two-row necklace with a flower medallion on a black bust"
+              fill
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
 
       <section className="on-dark bg-black text-ivory">
-        <div className="gutter container-luxe flex flex-col items-start gap-8 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-32">
+        <div className="container-luxe flex flex-col items-start gap-8 gutter py-24 lg:flex-row lg:items-center lg:justify-between lg:py-32">
           <p className="max-w-[22ch] font-serif text-h2">{aboutCopy.closing}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <Button href={links.general()} whatsapp>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowIcon } from './Icons';
 
-type Props = {
+interface TextLinkProps {
   href: string;
   children: ReactNode;
   tone?: 'dark' | 'light';
@@ -10,10 +10,18 @@ type Props = {
   external?: boolean;
   className?: string;
   size?: 'body' | 'button';
-};
+}
 
 /** Text link with a gold underline that grows on hover (docs/02-design.md §7.2). */
-export function TextLink({ href, children, tone = 'dark', arrow, external, className = '', size = 'button' }: Props) {
+export function TextLink({
+  href,
+  children,
+  tone = 'dark',
+  arrow,
+  external,
+  className = '',
+  size = 'button',
+}: TextLinkProps) {
   const cls = `group inline-flex items-center gap-2 py-2 ${size === 'button' ? 'text-button font-medium uppercase' : 'text-body'} ${
     tone === 'light' ? 'text-ivory' : 'text-black'
   } ${className}`;
@@ -27,7 +35,9 @@ export function TextLink({ href, children, tone = 'dark', arrow, external, class
           aria-hidden="true"
         />
       </span>
-      {arrow && <ArrowIcon className="transition-transform duration-[400ms] ease-(--ease-luxe) group-hover:translate-x-1" />}
+      {arrow && (
+        <ArrowIcon className="transition-transform duration-[400ms] ease-(--ease-luxe) group-hover:translate-x-1" />
+      )}
     </>
   );
   if (external) {

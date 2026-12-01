@@ -17,7 +17,7 @@ export default function VisitPage() {
   return (
     <>
       <PageIntro eyebrow="Visit us" title="Come and see us at Charni Road" />
-      <section className="gutter container-luxe grid gap-12 pb-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:pb-32">
+      <section className="container-luxe grid gap-12 gutter pb-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:pb-32">
         <Reveal className="flex flex-col gap-10">
           <div>
             <h2 className="eyebrow text-grey">Address</h2>
@@ -66,7 +66,7 @@ export default function VisitPage() {
         </Reveal>
       </section>
       <section aria-labelledby="enquiry" className="bg-ivory-soft py-24 lg:py-32">
-        <div className="gutter container-luxe grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="container-luxe grid gap-12 gutter lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <h2 id="enquiry" className="text-h2">
               Tell us about your piece

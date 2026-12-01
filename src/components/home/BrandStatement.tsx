@@ -1,8 +1,13 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
+import { duration, ease, stagger } from '@/lib/motion';
 
-export function BrandStatement({ lines }: { lines: string[] }) {
+interface BrandStatementProps {
+  lines: string[];
+}
+
+export function BrandStatement({ lines }: BrandStatementProps) {
   const reduce = useReducedMotion();
   return (
     <section className="gutter py-24 lg:py-40" aria-label="Our promise">
@@ -19,7 +24,7 @@ export function BrandStatement({ lines }: { lines: string[] }) {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: i * 0.12 }}
+              transition={{ duration: duration.d4, ease: ease.luxe, delay: i * stagger.lines }}
             >
               {line}{' '}
             </motion.span>

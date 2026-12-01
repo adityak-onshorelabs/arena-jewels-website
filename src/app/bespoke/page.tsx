@@ -15,7 +15,10 @@ export const metadata: Metadata = {
 };
 
 const stepMedia: Record<number, { src: string; alt: string; paper?: boolean } | 'video'> = {
-  1: { src: '/media/catalogue/catalogue-12.jpg', alt: 'Necklace of pear-shaped stones with a yellow drop on a black bust' },
+  1: {
+    src: '/media/catalogue/catalogue-12.jpg',
+    alt: 'Necklace of pear-shaped stones with a yellow drop on a black bust',
+  },
   2: { src: '/media/sketches/sketch-1.jpg', alt: 'Hand-drawn sketch of a triangle necklace', paper: true },
   3: { src: '/media/sketches/sketch-2.jpg', alt: 'Hand-drawn sketch of a serpent cuff', paper: true },
   4: 'video',
@@ -29,12 +32,14 @@ export default function BespokePage() {
         Every Arena piece is made once, for one person. This is how an idea becomes an heirloom.
       </PageIntro>
 
-      <ol className="gutter container-luxe flex flex-col gap-20 pb-24 lg:gap-32 lg:pb-32">
+      <ol className="container-luxe flex flex-col gap-20 gutter pb-24 lg:gap-32 lg:pb-32">
         {journeySteps.map((s, i) => {
           const m = stepMedia[s.n];
           return (
             <li key={s.n} className="grid items-center gap-8 md:grid-cols-2 lg:gap-20">
-              <Reveal className={`relative aspect-[4/5] overflow-hidden ${i % 2 ? 'md:order-2' : ''} ${m !== 'video' && m.paper ? 'bg-ivory-soft' : 'bg-black'}`}>
+              <Reveal
+                className={`relative aspect-[4/5] overflow-hidden ${i % 2 ? 'md:order-2' : ''} ${m !== 'video' && m.paper ? 'bg-ivory-soft' : 'bg-black'}`}
+              >
                 {m === 'video' ? (
                   <BackgroundVideo {...media.craft} />
                 ) : (
@@ -52,7 +57,7 @@ export default function BespokePage() {
       </ol>
 
       <section aria-labelledby="diamonds" className="on-dark bg-black py-24 text-ivory lg:py-32">
-        <div className="gutter container-luxe grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="container-luxe grid gap-12 gutter lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <h2 id="diamonds" className="text-h2">
               {diamondsCopy.heading}
@@ -70,7 +75,10 @@ export default function BespokePage() {
         </div>
       </section>
 
-      <section aria-labelledby="gold" className="gutter container-luxe grid gap-16 py-24 lg:grid-cols-2 lg:gap-20 lg:py-32">
+      <section
+        aria-labelledby="gold"
+        className="container-luxe grid gap-16 gutter py-24 lg:grid-cols-2 lg:gap-20 lg:py-32"
+      >
         <Reveal>
           <h2 id="gold" className="text-h2">
             {goldCopy.heading}
@@ -91,7 +99,7 @@ export default function BespokePage() {
       </section>
 
       <section aria-labelledby="faq" className="bg-ivory-soft py-24 lg:py-32">
-        <div className="gutter container-luxe grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="container-luxe grid gap-12 gutter lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <h2 id="faq" className="text-h2">
             Questions
           </h2>
@@ -109,7 +117,7 @@ export default function BespokePage() {
         </div>
       </section>
 
-      <section className="gutter container-luxe flex flex-col items-start gap-8 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-32">
+      <section className="container-luxe flex flex-col items-start gap-8 gutter py-24 lg:flex-row lg:items-center lg:justify-between lg:py-32">
         <h2 className="max-w-[18ch] text-h2">Begin with a conversation.</h2>
         <Button href={links.hero()} whatsapp>
           Begin your piece

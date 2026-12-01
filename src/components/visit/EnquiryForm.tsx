@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { WhatsAppIcon } from '@/components/ui/Icons';
+import { FormField as Field } from './FormField';
 import { buildWhatsAppLink, normaliseIndianMobile, whatsappMessages } from '@/lib/whatsapp';
 
 type Errors = Partial<Record<'name' | 'mobile' | 'idea', string>>;
@@ -35,7 +36,14 @@ export function EnquiryForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
       <Field id="name" label="Name" error={errors.name}>
-        <input id="name" name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} />
+        <input
+          id="name"
+          name="name"
+          autoComplete="name"
+          className={field}
+          aria-invalid={!!errors.name}
+          aria-describedby={errors.name ? 'name-error' : undefined}
+        />
       </Field>
       <Field id="mobile" label="Mobile number" error={errors.mobile}>
         <input
@@ -68,24 +76,9 @@ export function EnquiryForm() {
         <WhatsAppIcon size={18} />
         Send on WhatsApp
       </button>
-      <p className="text-small text-grey">This opens WhatsApp with your message ready to send. Nothing is stored on this website.</p>
+      <p className="text-small text-grey">
+        This opens WhatsApp with your message ready to send. Nothing is stored on this website.
+      </p>
     </form>
-  );
-}
-
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label htmlFor={id} className="text-small font-medium text-black">
-        {label}
-      </label>
-      {children}
-      {error && (
-        <p id={`${id}-error`} className="mt-2 text-small text-black">
-          <span className="mr-2 inline-block h-1.5 w-1.5 -translate-y-0.5 rounded-full bg-gold" aria-hidden="true" />
-          {error}
-        </p>
-      )}
-    </div>
   );
 }

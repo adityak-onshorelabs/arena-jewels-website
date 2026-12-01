@@ -1,6 +1,10 @@
 import { WhatsAppIcon } from '@/components/ui/Icons';
 
-export function FloatingWhatsApp({ href }: { href: string }) {
+interface FloatingWhatsAppProps {
+  href: string;
+}
+
+export function FloatingWhatsApp({ href }: FloatingWhatsAppProps) {
   return (
     <a
       href={href}
