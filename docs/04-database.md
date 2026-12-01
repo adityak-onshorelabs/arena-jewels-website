@@ -102,33 +102,33 @@ Types below follow the brief: catalogue pages show necklaces; pages 9, 17 and 18
 | Source | Type | Code (proposed) | Name | Website |
 |---|---|---|---|---|
 | Catalogue p1 | necklace | AJ-NK-0001 | Silken Twist | Yes |
-| Catalogue p2 | necklace | AJ-NK-0002 | Saffron Collar | Yes |
+| Catalogue p2 | necklace | AJ-NK-0002 | Kesar Collar | Yes |
 | Catalogue p3 | necklace | AJ-NK-0003 | Blush Lace | Yes |
-| Catalogue p4 | necklace | AJ-NK-0004 | Marigold | Yes |
+| Catalogue p4 | necklace | AJ-NK-0004 | Genda Collar | Yes |
 | Catalogue p5 | necklace | AJ-NK-0005 | Still Water | Yes |
 | Catalogue p6 | necklace | AJ-NK-0006 | Gilded Coil | **No** |
 | Catalogue p7 | necklace | AJ-NK-0007 | Silver Coil | **No** |
 | Catalogue p8 | necklace | AJ-NK-0008 | Dawn Torque | Yes |
-| Catalogue p9 | set (necklace, earrings, bangle, ring) | AJ-ST-0001 | Swan Wing | Yes |
+| Catalogue p9 | set (necklace, earrings, bangle, ring) | AJ-ST-0001 | Winged Collar | Yes |
 | Catalogue p10 | necklace | AJ-NK-0009 | Rose Chain | **No** |
 | Catalogue p11 | necklace | AJ-NK-0010 | Promenade | Yes |
 | Catalogue p12 | necklace | AJ-NK-0011 | Sunlit Drop | Yes |
 | Catalogue p13 | necklace | AJ-NK-0012 | Double Veil | Yes |
-| Catalogue p14 | necklace | AJ-NK-0013 | Golden Hour | Yes |
+| Catalogue p14 | necklace | AJ-NK-0013 | Dusk Marquise | Yes |
 | Catalogue p15 | necklace | AJ-NK-0014 | Bloom Medallion | Yes |
-| Catalogue p16 | necklace | AJ-NK-0015 | Monsoon Line | Yes |
+| Catalogue p16 | necklace | AJ-NK-0015 | Riverline Lariat | Yes |
 | Catalogue p17 | set (necklace, earrings) | AJ-ST-0002 | Woven Gold | Yes |
 | Catalogue p18 | set (necklace, earrings) | AJ-ST-0003 | Coil Set | **No** |
 | Catalogue p19 | necklace | AJ-NK-0016 | Rose Cascade | Yes |
 | Catalogue p20 | necklace | AJ-NK-0017 | Evening Line | Yes |
-| Sketch sheet 1 (triangle necklace, brushed gold) | necklace | AJ-NK-0018 | Prism Collar | Yes, From Sketch |
-| Sketch sheet 2 (serpent cuff) | bangle | AJ-BG-0001 | Naga Cuff | Yes, From Sketch |
-| Sketch sheet 3, top right (triangle drop earrings) | earrings | AJ-ER-0001 | Prism Drops | Yes, From Sketch |
+| Sketch sheet 1 (triangle necklace, brushed gold) | necklace | AJ-NK-0018 | Trillion Collar | Yes, From Sketch |
+| Sketch sheet 2 (serpent cuff) | bangle | AJ-BG-0001 | Coiled Cuff | Yes, From Sketch |
+| Sketch sheet 3, top right (triangle drop earrings) | earrings | AJ-ER-0001 | Trillion Drops | Yes, From Sketch |
 | Sketch sheet 3, optional (interlocking links, two swirl drops) | earrings | AJ-ER-0002 to 0004 | TBD | Only if product images are made |
 
 Website total: 16 catalogue pieces + 3 sketch pieces = 19 (up to 22 with the optional earrings).
 
-Status (1 Dec 2026): names filled by Neeraj as proposals. Still to do before freeze: web-search each name against real brands and collections, and Aditya's agreement.
+Status (1 Dec 2026): names checked by web search against jewellery brands and collections. Renamed after clashes: Golden Hour (Foundrae, Melorra), Naga Cuff (John Hardy), Prism Collar and Prism Drops (Tiffany, Eva Fehren, Pandora); renamed as risky: Marigold (Senco), Swan Wing (Swarovski), Monsoon Line (Monsoon, David Morris), Saffron Collar (Adriana Orsini). Not a trademark search. Waiting for Aditya's agreement.
 
 ## site.config.ts
 

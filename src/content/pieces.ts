@@ -22,7 +22,13 @@ const sketchImage = (n: 1 | 2 | 3, alt: string): PieceImage => ({
   height: 1500,
 });
 
-const banned = (page: number, code: Piece['code'], name: string, slug: string, type: Piece['type'] = 'necklace'): Piece => ({
+const banned = (
+  page: number,
+  code: Piece['code'],
+  name: string,
+  slug: string,
+  type: Piece['type'] = 'necklace',
+): Piece => ({
   slug,
   name,
   code,
@@ -58,8 +64,8 @@ export const pieces: Piece[] = [
     order: 1,
   },
   {
-    slug: 'saffron-collar',
-    name: 'Saffron Collar',
+    slug: 'kesar-collar',
+    name: 'Kesar Collar',
     code: 'AJ-NK-0002',
     type: 'necklace',
     category: 'necklaces',
@@ -92,8 +98,8 @@ export const pieces: Piece[] = [
     order: 3,
   },
   {
-    slug: 'marigold',
-    name: 'Marigold',
+    slug: 'genda-collar',
+    name: 'Genda Collar',
     code: 'AJ-NK-0004',
     type: 'necklace',
     category: 'necklaces',
@@ -145,8 +151,8 @@ export const pieces: Piece[] = [
     order: 8,
   },
   {
-    slug: 'swan-wing',
-    name: 'Swan Wing',
+    slug: 'winged-collar',
+    name: 'Winged Collar',
     code: 'AJ-ST-0001',
     type: 'set',
     category: 'sets',
@@ -214,8 +220,8 @@ export const pieces: Piece[] = [
     order: 13,
   },
   {
-    slug: 'golden-hour',
-    name: 'Golden Hour',
+    slug: 'dusk-marquise',
+    name: 'Dusk Marquise',
     code: 'AJ-NK-0013',
     type: 'necklace',
     category: 'necklaces',
@@ -248,8 +254,8 @@ export const pieces: Piece[] = [
     order: 15,
   },
   {
-    slug: 'monsoon-line',
-    name: 'Monsoon Line',
+    slug: 'riverline-lariat',
+    name: 'Riverline Lariat',
     code: 'AJ-NK-0015',
     type: 'necklace',
     category: 'necklaces',
@@ -274,7 +280,9 @@ export const pieces: Piece[] = [
     line: 'Gold and diamonds woven like silk, with matching earrings.',
     story:
       'Gold and white stones are set in a woven pattern that recalls fine silk. The front falls in a bold, tapering panel; the earrings repeat the weave. Confident and unlike anything else.',
-    images: [cat(17, 'Woven gold and diamond necklace with tapering front panel and matching earrings on a black bust')],
+    images: [
+      cat(17, 'Woven gold and diamond necklace with tapering front panel and matching earrings on a black bust'),
+    ],
     source: { kind: 'catalogue', page: 17 },
     tile: 'square',
     featured: true,
@@ -318,8 +326,8 @@ export const pieces: Piece[] = [
   },
   // From Sketch
   {
-    slug: 'prism-collar',
-    name: 'Prism Collar',
+    slug: 'trillion-collar',
+    name: 'Trillion Collar',
     code: 'AJ-NK-0018',
     type: 'necklace',
     category: 'necklaces',
@@ -336,8 +344,8 @@ export const pieces: Piece[] = [
     order: 21,
   },
   {
-    slug: 'naga-cuff',
-    name: 'Naga Cuff',
+    slug: 'coiled-cuff',
+    name: 'Coiled Cuff',
     code: 'AJ-BG-0001',
     type: 'bangle',
     category: 'bangles-rings',
@@ -354,8 +362,8 @@ export const pieces: Piece[] = [
     order: 22,
   },
   {
-    slug: 'prism-drops',
-    name: 'Prism Drops',
+    slug: 'trillion-drops',
+    name: 'Trillion Drops',
     code: 'AJ-ER-0001',
     type: 'earrings',
     category: 'earrings',
@@ -363,7 +371,9 @@ export const pieces: Piece[] = [
     line: 'A tapering frame of gold, filled with round stones.',
     story:
       'A single stone at the ear leads to a slim bar and a tapering frame of yellow gold. Inside, round stones are clustered as if they had settled there. Bold in outline, delicate inside.',
-    images: [sketchImage(3, 'Hand-drawn sketch of a drop earring with a triangular gold frame filled with round stones')],
+    images: [
+      sketchImage(3, 'Hand-drawn sketch of a drop earring with a triangular gold frame filled with round stones'),
+    ],
     sketch: sketchImage(3, 'Hand-drawn sketch of a drop earring with a triangular gold frame filled with round stones'),
     source: { kind: 'sketch', sheet: 3, position: 'top right' },
     tile: 'tall',
