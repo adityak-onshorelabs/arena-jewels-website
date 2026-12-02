@@ -1,6 +1,0 @@
-# Never upload the client's originals or raw exports
-source/
-raw/
-tests/
-test-results/
-playwright-report/

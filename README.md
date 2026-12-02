@@ -86,9 +86,11 @@ Full setup: [docs/09-setup.md](docs/09-setup.md).
 
 ## Status
 
-First full build of every page is in (branch `feat/website-build`). Media are cut from the client's own catalogue photos and sketches; no stock media is used yet. Open items before design freeze: AI product images for the 3 sketches (step 2b), names checked against real brands (step 2c), test WhatsApp number, OnShore Labs URL.
+Branch `demo-ui`: the v2 demo build (Next.js 16, Motion, Lenis), made with the Onshore brand-site method. Concept: "the design sheet, and the butter paper laid over it". Preview: https://arena-jewels-v2.vercel.app (noindex).
 
-Rebuild media from `source/`: extract with `pdfimages` (see `scripts/prepare-assets.mjs`), then `npm run assets`.
+- Concept, tokens and decisions: [`PRODUCT.md`](PRODUCT.md), [`DESIGN.md`](DESIGN.md) (see "Direction change, 2 Dec 2026"), [`PLAN.md`](PLAN.md), [`docs/02-design.md`](docs/02-design.md).
+- Still open: the three approval renders from the sketches, real craft footage, the original logo file, a test WhatsApp number (links use the business number), Playwright smoke tests (`npm run test:e2e` is not set up yet).
+- Needs Aditya's sign-off: the young-audience direction, Rozha One + Manrope, the pinned catalogue reel and Lenis.
 
 ## Source files
 

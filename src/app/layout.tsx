@@ -1,52 +1,41 @@
-import type { Metadata, Viewport } from 'next';
-import { siteConfig } from '@/config/site.config';
-import { sans, serif } from '@/lib/fonts';
-import { links } from '@/lib/whatsapp';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp';
-import { SmoothScroll } from '@/components/media/SmoothScroll';
-import './globals.css';
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { serif, sans, logoFace } from "@/lib/fonts";
+import { Header } from "@/components/site/Header";
+import { Footer, FloatingWhatsApp } from "@/components/site/Footer";
+import { SheetObserver } from "@/components/site/SheetObserver";
+import { ScrollProgress, SmoothScroll } from "@/components/site/motion-bits";
+import { PageLoader } from "@/components/site/PageLoader";
+import { siteConfig } from "@/config/site.config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: 'Arena Jewels · Bespoke fine jewellery, Mumbai',
-    template: '%s · Arena Jewels',
-  },
-  description: 'Bespoke fine jewellery, made only for you. Every Arena piece begins as a drawing on paper.',
-  openGraph: {
-    type: 'website',
-    siteName: 'Arena Jewels',
-    locale: 'en_IN',
-  },
-  twitter: { card: 'summary_large_image' },
-  robots: { index: false, follow: false },
+  title: { default: "Arena Jewels · Bespoke fine jewellery, Mumbai", template: "%s · Arena Jewels" },
+  description: "Every Arena piece begins as a drawing on paper. Bespoke fine jewellery, drawn by hand and made to order at Charni Road, Mumbai.",
+  robots: { index: false, follow: false }, // Q9: hidden until the client agrees
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  viewportFit: 'cover',
-  themeColor: '#F5EFE6',
+  themeColor: "#F6F1EA",
+  viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
-  const general = links.general();
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en-IN" className={`${serif.variable} ${sans.variable} ${logoFace.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var h=document.documentElement;h.classList.add('js');var play=false;try{play=location.pathname==='/'&&!sessionStorage.getItem('aj-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;if(play)sessionStorage.setItem('aj-intro','1')}catch(e){}h.dataset.intro=play?'play':'done'})()` }} />
+        <style>{"html[data-menu=open] .wa-float{opacity:0;pointer-events:none}"}</style>
+      </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-black focus:px-4 focus:py-3 focus:text-ivory"
-        >
-          Skip to content
-        </a>
-        <SmoothScroll />
-        <Header enquireHref={general} address={siteConfig.address.oneLine} />
+        <Header />
         <main id="main">{children}</main>
-        <Footer whatsappHref={general} />
-        <FloatingWhatsApp href={general} />
+        <Footer />
+        <FloatingWhatsApp />
+        <SheetObserver />
+        <SmoothScroll />
+        <ScrollProgress />
+        <PageLoader />
       </body>
     </html>
   );
