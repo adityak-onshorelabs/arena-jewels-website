@@ -31,3 +31,6 @@ Thumbs.db
 
 # raw exports from source/ (regenerate with the commands in docs/09-setup.md)
 raw/
+
+.vercel
+.env*

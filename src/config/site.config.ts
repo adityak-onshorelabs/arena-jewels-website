@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Arena Jewels",
   tagline: "Bespoke fine jewellery, made only for you",
-  siteUrl: "https://arena-jewels-v2.vercel.app",
+  siteUrl: "https://arena-jewels-v2-six.vercel.app",
 
   whatsapp: {
     business: { e164: "918866998108", display: "+91 88669 98108" },
