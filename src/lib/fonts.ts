@@ -1,18 +1,21 @@
-import { Rozha_One, Manrope, Bodoni_Moda } from "next/font/google";
+import { Instrument_Serif, Jost, Bodoni_Moda } from "next/font/google";
 
-// Display: Rozha One, a heavy high-contrast Didone from Indian Type Foundry.
-// Bold and eye-catching for the young-audience direction (DESIGN.md, 2 Dec 2026),
-// and a fat-face cousin of the logo's hairline Didone. Single weight (400 = heavy).
-export const serif = Rozha_One({
+// Display: Instrument Serif. A light, high-contrast contemporary serif with hairline
+// strokes and a beautiful italic; it sits next to the logo's hairline Didone without
+// imitating it. Single weight (400) plus italic. Redesign, 2 Dec 2026.
+export const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
 
-// Text and interface: Manrope, a clean geometric sans with a variable weight axis.
-export const sans = Manrope({
+// Text and interface: Jost, a geometric sans in the Futura tradition. Fine, round and
+// architectural; the classic companion to a fashion serif, and crisp in tracked capitals.
+export const sans = Jost({
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
   variable: "--font-text",
   display: "swap",
 });

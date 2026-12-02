@@ -37,7 +37,7 @@ export function VisitForm() {
   const ok = (k: keyof Errors) => !errors[k] && ((k === "name" && name.trim()) || (k === "mobile" && normaliseMobile(mobile)) || (k === "idea" && idea.trim()));
 
   return (
-    <form onSubmit={submit} noValidate className="stagger grid gap-6">
+    <form onSubmit={submit} noValidate className="grid gap-8">
       <div className="field">
         <label htmlFor="f-name" className="t-label flex items-center gap-1.5">{ok("name") && <Tick />}Your name</label>
         <input id="f-name" name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "e-name" : undefined} />

@@ -98,3 +98,19 @@ Goal moved to a premium site that attracts a **young audience**, with much more 
 - **Home intro:** logo wipe with pencil edge, blur out, words rise (timings from Vision Blend). Once per session.
 
 These replace the "few words, slow" rules above where they conflict. PRD §3 still names the owners as primary audience; update the PRD if the young-audience goal is confirmed with the client.
+
+## Redesign v3, 2 Dec 2026 (replaces the Rozha One / pinned-reel direction above)
+
+Feedback: type too heavy, sections flat, words overlapping, jewellery cropped, horizontal reel clumsy. Goal: minimal, clean, airy, with precise motion.
+
+- **Type:** display **Instrument Serif** (400 + italic; hairline contrast, gold italic accents via `<em>`). Text **Jost** 300/400/500 (geometric, Futura tradition; Geist tried and rejected as too plain). Labels, buttons, links, nav and chips in Jost 500 uppercase, 0.16 to 0.22em tracking. Rozha One and Manrope retired.
+- **Palette:** cream paper `oklch(96.8% 0.011 82)`, ink `oklch(23% 0.008 60)`, gold `oklch(53% 0.09 75)`, velvet for one craft section and the footer. Primary button is ink, sweeps to gold on hover; secondary is a hairline pill.
+- **Illustrations** (`components/site/illustrations.tsx`): gold hairline drawings in the manner of a design sheet: brilliant-cut diamond (side and top), necklace with pear drop, solitaire ring, drop earring, the logo swash and four-point sparkle, five journey icons. They draw themselves in (SVG `pathLength`) once, the first time they are seen.
+- **Frames:** catalogue photos are shown at their own proportions inside velvet frames (never cropped or letterboxed); arch tops for featured pieces. Sketches sit on paper.
+- **Collection:** pinned horizontal reel removed. A masonry gallery wall (3 columns laptop, 2 phone) whose middle column drifts with a slow spring parallax. Collections page: sticky filter chips with a gliding pill, the wall cross-fades on change.
+- **Motion:** words fade, lift and un-blur (no overflow clipping, so italics and descenders are never cut). Images wipe up from the velvet and settle from 1.14 scale. Header hides on scroll down and returns on scroll up. All motion off under `prefers-reduced-motion`.
+- **Loader between screens** (`PageLoader.tsx`): internal link clicks raise a velvet curtain with the gold wordmark and a sliding gold line, the route changes underneath, then the curtain lifts. Off for back/forward, same-page links, new tabs and reduced motion.
+- **Scrollbar:** native scrollbar hidden; a 2px gold scroll-progress line runs down the right edge instead.
+- **Top bar:** 88px tall on laptop, larger logo, nav in 15px Jost 500 uppercase.
+- **Five steps** (`StepsShowcase.tsx`, home): a velvet sheet of five tall panels. The open panel widens to show a large numeral, the step story and a gold drawing (necklace, diamond, ring); others fold into vertical spines. Auto-advances every 6s with a progress line while in view; hover/focus/click take over. Accordion on phones. Bespoke page steps without photographs get a velvet plate with a gold drawing.
+- **Bespoke page steps** (`StepsJourney.tsx`): the pinned, scroll-driven cousin of the home showcase. The velvet sheet pins on laptops; scrolling opens the five panels in turn, each with its real material (sketch on paper, finished piece on velvet) or a gold drawing. A segmented rail fills step by step and jumps to a step on click; finished steps show a tick on their spine. Phones and reduced motion: a deck of velvet cards that stack as you scroll.

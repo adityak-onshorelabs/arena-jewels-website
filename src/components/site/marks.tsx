@@ -1,32 +1,28 @@
-// The designer's approval tick, pencil centre lines, and small icons.
+// Small marks: the approval tick, the logo's four-point sparkle, eyebrow labels and icons.
 import type { CSSProperties } from "react";
 
 export function Tick({ on = true, className = "" }: { on?: boolean; className?: string }) {
   return (
     <svg viewBox="0 0 20 20" className={`tick ${className}`} data-on={on} aria-hidden="true">
-      <path d="M3.5 10.5 L8 15 L16.5 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3.5 10.5 L8 15 L16.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/** Centre lines crossing at the sheet's focal point (x, y as CSS lengths/percentages). */
-export function CentreLines({ x = "50%", y, ox = "50%", oy = "50%" }: { x?: string | null; y?: string; ox?: string; oy?: string }) {
+/** The four-point sparkle from the logo. */
+export const starPath = (x: number, y: number, r: number) =>
+  `M${x} ${y - r} Q${x + r * 0.16} ${y - r * 0.16} ${x + r} ${y} Q${x + r * 0.16} ${y + r * 0.16} ${x} ${y + r} Q${x - r * 0.16} ${y + r * 0.16} ${x - r} ${y} Q${x - r * 0.16} ${y - r * 0.16} ${x} ${y - r}Z`;
+
+export function Sparkle({ size = 14, className = "", twinkle = false, delay = 0, style }: { size?: number; className?: string; twinkle?: boolean; delay?: number; style?: CSSProperties }) {
   return (
-    <>
-      {x && <span aria-hidden="true" className="cl cl-v" style={{ "--x": x, "--o": oy } as CSSProperties} />}
-      {y && <span aria-hidden="true" className="cl cl-h" style={{ "--y": y, "--o": ox } as CSSProperties} />}
-    </>
+    <svg width={size} height={size} viewBox="0 0 20 20" className={className} aria-hidden="true" style={style}>
+      <path d={starPath(10, 10, 10)} fill="currentColor" className={twinkle ? "twinkle" : undefined} style={{ "--tw": `${delay}s` } as CSSProperties} />
+    </svg>
   );
 }
 
-export function SheetLabel({ n, title }: { n: string; title: string }) {
-  return (
-    <p className="sheet-label t-label">
-      <b>Sheet {n}</b>
-      <span aria-hidden="true">·</span>
-      <span>{title}</span>
-    </p>
-  );
+export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <p className={`eyebrow t-label ${className}`}>{children}</p>;
 }
 
 const tones = {
@@ -36,22 +32,23 @@ const tones = {
   peridot: "var(--color-peridot)",
 };
 
+/** A designer's margin note: a stone-coloured dot, a pencil leader and an italic word. */
 export function MarginNote({ text, tone = "ochre" }: { text: string; tone?: keyof typeof tones }) {
   return (
     <span className="t-note inline-flex items-center gap-3">
       <span aria-hidden="true" className="inline-flex items-center">
-        <span style={{ width: 9, height: 9, borderRadius: 9, background: tones[tone], display: "inline-block" }} />
-        <span style={{ width: 28, height: 1, background: tones[tone], display: "inline-block" }} />
+        <span style={{ width: 7, height: 7, borderRadius: 7, background: tones[tone], display: "inline-block" }} />
+        <span style={{ width: 26, height: 1, background: tones[tone], opacity: 0.7, display: "inline-block" }} />
       </span>
       {text}
     </span>
   );
 }
 
-export function Arrow() {
+export function Arrow({ size = 16 }: { size?: number }) {
   return (
-    <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-      <path d="M1 6h15M11 1l5 5-5 5" />
+    <svg width={size} height={(size * 10) / 16} viewBox="0 0 16 10" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 5h13.5M10.5 1l4 4-4 4" />
     </svg>
   );
 }
@@ -66,10 +63,10 @@ export function WhatsAppIcon({ size = 22 }: { size?: number }) {
 
 export function InstagramIcon({ size = 22 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3">
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4.2" />
-      <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+      <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
     </svg>
   );
 }

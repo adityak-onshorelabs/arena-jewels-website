@@ -20,6 +20,17 @@ export function SmoothScroll() {
   return null;
 }
 
+/** Hairline gold scroll progress on the right edge, in place of the hidden scrollbar. */
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleY = useSpring(scrollYProgress, { stiffness: 160, damping: 30, mass: 0.4 });
+  return (
+    <div className="scroll-progress" aria-hidden="true">
+      <motion.span style={{ scaleY }} />
+    </div>
+  );
+}
+
 /** Moves its child at a different speed from the page while the section crosses the screen. */
 export function Parallax({ children, amount = 80, className }: { children: ReactNode; amount?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -32,13 +43,12 @@ export function Parallax({ children, amount = 80, className }: { children: React
   );
 }
 
-/** Endless line of piece names; scroll speed and direction push it and skew it. */
-export function Marquee({ items, baseSpeed = 40 }: { items: string[]; baseSpeed?: number }) {
+/** Endless line of piece names; scroll speed and direction gently push it. */
+export function Marquee({ items, baseSpeed = 28 }: { items: string[]; baseSpeed?: number }) {
   const x = useMotionValue(0);
   const { scrollY } = useScroll();
   const vel = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 300 });
-  const skew = useTransform(vel, [-2500, 0, 2500], [7, 0, -7], { clamp: true });
-  const boost = useTransform(vel, [-2500, 0, 2500], [-4, 1, 6], { clamp: false });
+  const boost = useTransform(vel, [-3000, 0, 3000], [-3, 1, 4], { clamp: true });
   const dir = useRef(1);
   const row = useRef<HTMLDivElement>(null);
 
@@ -57,13 +67,13 @@ export function Marquee({ items, baseSpeed = 40 }: { items: string[]; baseSpeed?
   const line = items.map((t, i) => (
     <span key={i} className="marquee-item">
       {t}
-      <svg viewBox="0 0 20 20" className="marquee-star" aria-hidden="true"><path d="M10 0 Q11.8 8.2 20 10 Q11.8 11.8 10 20 Q8.2 11.8 0 10 Q8.2 8.2 10 0Z" fill="currentColor" /></svg>
+      <svg viewBox="0 0 20 20" className="marquee-star" aria-hidden="true"><path d="M10 0 Q11.6 8.4 20 10 Q11.6 11.6 10 20 Q8.4 11.6 0 10 Q8.4 8.4 10 0Z" fill="currentColor" /></svg>
     </span>
   ));
 
   return (
     <div className="marquee" aria-hidden="true">
-      <motion.div ref={row} className="marquee-row" style={{ x, skewX: skew }}>
+      <motion.div ref={row} className="marquee-row" style={{ x }}>
         {line}
         {line}
       </motion.div>

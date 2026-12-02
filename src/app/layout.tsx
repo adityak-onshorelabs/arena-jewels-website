@@ -4,7 +4,8 @@ import { serif, sans, logoFace } from "@/lib/fonts";
 import { Header } from "@/components/site/Header";
 import { Footer, FloatingWhatsApp } from "@/components/site/Footer";
 import { SheetObserver } from "@/components/site/SheetObserver";
-import { SmoothScroll } from "@/components/site/motion-bits";
+import { ScrollProgress, SmoothScroll } from "@/components/site/motion-bits";
+import { PageLoader } from "@/components/site/PageLoader";
 import { siteConfig } from "@/config/site.config";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F8F5F0",
+  themeColor: "#F6F1EA",
   viewportFit: "cover",
 };
 
@@ -33,6 +34,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <FloatingWhatsApp />
         <SheetObserver />
         <SmoothScroll />
+        <ScrollProgress />
+        <PageLoader />
       </body>
     </html>
   );
